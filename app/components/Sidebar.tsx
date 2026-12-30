@@ -135,7 +135,7 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
     { key: "team", label: "팀원 관리", icon: UsersIcon, path: "/team" },
   ];
 
-  // 🌟 관리자 권한 있을 때만 '진단 신청 DB' 메뉴 추가
+  // 관리자 권한 있을 때만 '진단 신청 DB' 메뉴 추가
   const menuItems = isAdmin
     ? [
         ...baseMenuItems.slice(0, 3),
@@ -149,7 +149,7 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
 
   return (
     <>
-      {/* 🌟 모바일 전용 상단 헤더 바 */}
+      {/* 모바일 전용 상단 헤더 바 */}
       <div
         className={`md:hidden flex items-center justify-between px-4 py-3 border-b sticky top-0 z-40 w-full shadow-sm ${
           isDarkMode ? "bg-gray-800 border-gray-700 text-white" : "bg-white border-gray-200 text-gray-900"
@@ -159,17 +159,17 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
           onClick={() => router.push("/dashboard")}
           className="flex flex-col gap-0.5 cursor-pointer hover:opacity-80 transition-opacity"
         >
-          {/* 상단 ADplanters 로고 */}
+          {/* 상단 PLACE PARTNER 로고 (서브·작게) */}
+          <div className="flex items-center gap-1">
+            <span className="text-xs font-black text-[#F37022] relative top-[1px] leading-[0]">*</span>
+            <span className="text-[10px] font-black text-[#F37022] tracking-tight">PLACE PARTNER</span>
+          </div>
+          {/* 하단 ADplanters 로고 (메인·크게) */}
           <img
             src={adplantersLogoUrl}
             alt="ADplanters Logo"
-            className="h-4 w-auto object-contain self-start"
+            className="h-7 w-auto object-contain self-start"
           />
-          {/* 하단 PLACE PARTNER 로고 */}
-          <div className="flex items-center gap-1.5">
-            <span className="text-xl font-black text-red-600 relative top-0.5 leading-[0]">*</span>
-            <span className="text-base font-black text-red-600 tracking-tight">PLACE PARTNER</span>
-          </div>
         </div>
         <button
           onClick={() => setIsOpen(!isOpen)}
@@ -179,7 +179,7 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
         </button>
       </div>
 
-      {/* 🌟 모바일 메뉴 열림 시 불투명 백드롭 */}
+      {/* 모바일 메뉴 열림 시 불투명 백드롭 */}
       {isOpen && (
         <div
           className="md:hidden fixed inset-0 bg-black/40 z-40 backdrop-blur-sm cursor-pointer"
@@ -187,14 +187,14 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
         />
       )}
 
-      {/* 🌟 사이드바 본체 */}
+      {/* 사이드바 본체 */}
       <aside
         className={`fixed md:static top-0 left-0 z-50 h-full w-64 border-r flex flex-col justify-between p-6 transition-transform duration-300 ease-in-out ${
           isOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"
         } ${isDarkMode ? "bg-gray-800 border-gray-700 text-white" : "bg-white border-gray-100 text-gray-900"}`}
       >
         <div>
-          {/* 로고 영역 (ADplanters 상단 배치 + PLACE PARTNER 하단 배치) */}
+          {/* 로고 영역 (PLACE PARTNER 상단·작게 + ADplanters 하단·크게 교체) */}
           <div
             onClick={() => {
               setIsOpen(false);
@@ -203,18 +203,18 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
             className="flex flex-col gap-1.5 mb-8 cursor-pointer hover:opacity-80 transition-opacity"
             title="대시보드 홈으로 이동"
           >
-            {/* 1. 상단 ADplanters 로고 */}
+            {/* 1. 상단 PLACE PARTNER (서브·작게) */}
+            <div className="flex items-center gap-1">
+              <span className="text-sm font-black text-[#F37022] relative top-[1px] leading-[0]">*</span>
+              <span className="text-xs font-black text-[#F37022] tracking-wider">PLACE PARTNER</span>
+            </div>
+
+            {/* 2. 하단 ADplanters 로고 (메인·크게) */}
             <img
               src={adplantersLogoUrl}
               alt="ADplanters Logo"
-              className="h-6 w-auto object-contain self-start"
+              className="h-10 w-auto object-contain self-start"
             />
-
-            {/* 2. 하단 PLACE PARTNER 로고 */}
-            <div className="flex items-center gap-1.5">
-              <span className="text-3xl font-black text-red-600 relative top-1 leading-[0]">*</span>
-              <span className="text-xl font-black text-red-600 tracking-tight">PLACE PARTNER</span>
-            </div>
           </div>
 
           <nav className="space-y-1">
@@ -230,15 +230,15 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
                   }}
                   className={`flex w-full items-center gap-3 px-4 py-3 text-sm font-bold rounded-xl transition-all cursor-pointer ${
                     isActive
-                      ? "bg-blue-50 text-blue-600 shadow-sm"
+                      ? "bg-[#F37022]/10 text-[#F37022] shadow-sm"
                       : isDarkMode
                       ? "hover:bg-gray-700 text-gray-300"
-                      : "hover:bg-gray-50 text-gray-600"
+                      : "hover:bg-orange-50/50 text-gray-600"
                   }`}
                 >
                   <Icon size={18} /> {item.label}
                   {item.key === "leads" && (
-                    <span className="ml-auto bg-red-100 text-red-600 text-[10px] px-1.5 py-0.5 rounded-full font-black">
+                    <span className="ml-auto bg-[#F37022]/15 text-[#F37022] text-[10px] px-1.5 py-0.5 rounded-full font-black">
                       HOT
                     </span>
                   )}
@@ -268,7 +268,7 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
             >
               <Bell size={18} />
               {unreadCount > 0 && (
-                <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-red-500 rounded-full animate-pulse" />
+                <span className="absolute top-1 right-1 w-2.5 h-2.5 bg-[#F37022] rounded-full animate-pulse" />
               )}
             </button>
 
@@ -290,7 +290,7 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
               target="_blank"
               rel="noopener noreferrer"
               className={`p-2.5 rounded-full transition-all cursor-pointer ${
-                isDarkMode ? "bg-gray-700 text-blue-400" : "bg-blue-50 text-blue-600"
+                isDarkMode ? "bg-gray-700 text-[#F37022]" : "bg-[#F37022]/10 text-[#F37022]"
               }`}
             >
               <Globe size={18} />
@@ -308,12 +308,12 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
                 <div className="flex items-center gap-2">
                   <h3 className="font-bold text-sm">알림</h3>
                   {unreadCount > 0 && (
-                    <span className="bg-red-100 text-red-600 text-xs px-2 py-0.5 rounded-full font-bold">
+                    <span className="bg-[#F37022]/15 text-[#F37022] text-xs px-2 py-0.5 rounded-full font-bold">
                       {unreadCount}
                     </span>
                   )}
                 </div>
-                <button onClick={markAllAsRead} className="text-xs text-blue-500 hover:underline cursor-pointer">
+                <button onClick={markAllAsRead} className="text-xs text-[#F37022] hover:underline cursor-pointer">
                   모두 읽음
                 </button>
               </div>
@@ -331,7 +331,7 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
                             : "bg-gray-50 text-gray-400"
                           : isDarkMode
                           ? "bg-gray-700 text-gray-100"
-                          : "bg-blue-50/60 text-gray-800 font-medium"
+                          : "bg-[#F37022]/10 text-gray-800 font-medium"
                       }`}
                     >
                       <div className="font-bold mb-0.5">{n.title}</div>
@@ -351,7 +351,7 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
             }`}
           >
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-blue-100/50 text-blue-600 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full bg-[#F37022]/15 text-[#F37022] flex items-center justify-center">
                 <User size={16} strokeWidth={2.5} />
               </div>
               <div>
@@ -359,7 +359,7 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
                 <div className="text-[10px] text-gray-400">{userTeam}</div>
               </div>
             </div>
-            <button onClick={handleLogout} className="text-gray-400 hover:text-red-500 transition-colors cursor-pointer">
+            <button onClick={handleLogout} className="text-gray-400 hover:text-[#F37022] transition-colors cursor-pointer">
               <LogOut size={16} />
             </button>
           </div>

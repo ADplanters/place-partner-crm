@@ -2,17 +2,20 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-// 🌟 파일 위치가 app/pp-manager/page.tsx 로 이동함에 따라 상대 경로를 ../../firebase 로 정확히 세팅
+// 파일 위치에 맞춘 Firebase 상대 경로 유지
 import { auth, db } from "../../firebase";
 import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 import { doc, getDoc, setDoc, updateDoc, serverTimestamp } from "firebase/firestore";
 
-// 🌟 슈퍼 관리자 영구 등록 이메일 목록
+// 슈퍼 관리자 영구 등록 이메일 목록
 const ADMIN_EMAILS = [
   "adp@adplanters.com",
   "hhjhhj422@gmail.com",
   "hhjhhj422@gamil.com", // 오타 입력 방지용 포함
 ];
+
+const ADPLANTERS_LOGO_URL =
+  "https://rawcdn.githack.com/ADplanters/public/636af685a6d14d8a101a67aa27c51081bc6bf693/image_to_pdf/%EC%95%A0%EB%93%9C%ED%94%8C%EB%9E%9C%ED%84%B0%EC%8A%A4-%EB%A1%9C%EA%B3%A0_PNG.png?raw=true";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -50,7 +53,7 @@ export default function LoginPage() {
         if (initialRole === "pending") {
           setIsPending(true);
         } else {
-          // 🌟 로그인 성공 시 접수된 DB 관리 페이지(/leads)로 자동 이동
+          // 로그인 성공 시 접수된 DB 관리 페이지(/leads)로 자동 이동
           router.push("/leads");
         }
       } else {
@@ -87,23 +90,29 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-transparent">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-b from-orange-50/50 via-white to-orange-50/30">
       <div className="flex w-full max-w-lg flex-col items-center px-4">
-        {/* 상단 로고 & 타이틀 */}
+        {/* 상단 애드플랜터스 로고 & 타이틀 */}
         <div className="mb-8 flex flex-col items-center text-center">
-          <div className="text-6xl font-black text-red-600 mb-3">*</div>
-          <h1 className="text-4xl font-black text-red-600 tracking-tight">
-            PLACE PARTNER
-          </h1>
-          <p className="mt-2 text-sm font-bold text-gray-500">
+          <img
+            src={ADPLANTERS_LOGO_URL}
+            alt="ADplanters Logo"
+            className="mb-4 h-16 w-auto object-contain drop-shadow-sm"
+          />
+          <span className="inline-flex items-center rounded-full bg-[#F37022]/10 px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#F37022]">
             계약 및 영업 관리 시스템
-          </p>
+          </span>
         </div>
 
-        {/* 로그인 박스 */}
-        <div className="w-full rounded-3xl border border-gray-100 bg-white p-10 shadow-sm">
+        {/* 로그인 박스 (#F37022 톤 글로우 & 상단 포인트 라인) */}
+        <div className="relative w-full overflow-hidden rounded-3xl border border-[#F37022]/15 bg-white p-10 shadow-[0_12px_40px_-12px_rgba(243,112,34,0.18)]">
+          <div className="absolute top-0 left-0 h-1.5 w-full bg-gradient-to-r from-[#F37022] via-orange-400 to-[#F37022]" />
+
           {isPending ? (
             <div className="text-center">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F37022]/10 text-[#F37022] font-black text-xl">
+                !
+              </div>
               <h2 className="mb-3 text-xl font-bold text-gray-900">
                 가입 승인 대기 중입니다
               </h2>
@@ -114,7 +123,7 @@ export default function LoginPage() {
               </p>
               <button
                 onClick={handleLogout}
-                className="w-full rounded-2xl border border-gray-200 bg-white py-4 text-base font-bold text-gray-700 hover:bg-gray-50 transition-all"
+                className="w-full rounded-2xl border border-[#F37022]/30 bg-[#F37022]/5 py-4 text-base font-bold text-[#F37022] transition-all duration-300 hover:bg-[#F37022] hover:text-white hover:shadow-[0_8px_20px_-6px_rgba(243,112,34,0.45)] cursor-pointer"
               >
                 다른 계정으로 로그인
               </button>
@@ -127,7 +136,7 @@ export default function LoginPage() {
               <button
                 onClick={handleGoogleLogin}
                 disabled={isLoading}
-                className="flex w-full items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-white py-4 text-base font-bold text-gray-700 shadow-sm transition-all hover:bg-gray-50 hover:shadow disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-3 rounded-2xl border border-gray-200 bg-white py-4 text-base font-bold text-gray-800 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#F37022] hover:bg-orange-50/40 hover:text-[#F37022] hover:shadow-[0_10px_24px_-8px_rgba(243,112,34,0.3)] disabled:opacity-50 cursor-pointer"
               >
                 <img
                   src="https://www.svgrepo.com/show/475656/google-color.svg"

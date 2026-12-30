@@ -3,6 +3,9 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --brand-primary: #f37022;
+  --brand-primary-hover: #d95b12;
+  --brand-primary-soft: #fff4ec;
 }
 
 @theme inline {
@@ -10,6 +13,19 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* 페이지 전체 포인트 컬러(#F37022 주황색 톤) 일괄 통일 */
+  --color-blue-50: #fff6f0;
+  --color-blue-100: #ffe8d9;
+  --color-blue-200: #ffcfb3;
+  --color-blue-300: #ffae80;
+  --color-blue-400: #f88948;
+  --color-blue-500: #f37022;
+  --color-blue-600: #f37022;
+  --color-blue-700: #d95b12;
+  --color-blue-800: #b3480d;
+  --color-blue-900: #8f3a0d;
+  --color-blue-950: #4d1c04;
 }
 
 body {
@@ -18,14 +34,19 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* 🌟 조밀해진 모눈종이 격자 & PLACE PARTNER 워터마크 배경 */
+::selection {
+  background-color: rgba(243, 112, 34, 0.2);
+  color: #b3480d;
+}
+
+/* 조밀한 모눈종이 격자 & #F37022 톤 워터마크 배경 */
 .bg-place-partner {
-  background-color: #fcfcfc !important;
-  background-image: 
+  background-color: #fffcfb !important;
+  background-image:
     /* 1. 모눈종이 격자선 (20px 간격) */
-    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
-    /* 2. 촘촘해진 대각선 PLACE PARTNER 워터마크 (160px x 110px 타일) */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='110' viewBox='0 0 160 110'%3E%3Ctext x='15' y='60' fill='%23DC2626' fill-opacity='0.045' font-size='13' font-weight='900' font-family='sans-serif' transform='rotate(-20 80 55)'%3EPLACE PARTNER%3C/text%3E%3C/svg%3E") !important;
+    linear-gradient(to right, rgba(243, 112, 34, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 112, 34, 0.04) 1px, transparent 1px),
+    /* 2. 대각선 PLACE PARTNER 워터마크 (#F37022 톤) */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='110' viewBox='0 0 160 110'%3E%3Ctext x='15' y='60' fill='%23F37022' fill-opacity='0.05' font-size='13' font-weight='900' font-family='sans-serif' transform='rotate(-20 80 55)'%3EPLACE PARTNER%3C/text%3E%3C/svg%3E") !important;
   background-size: 20px 20px, 20px 20px, 160px 110px !important;
 }
