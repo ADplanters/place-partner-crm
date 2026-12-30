@@ -28,7 +28,7 @@ const clientReports: ClientReport[] = [
   { id: "jungwonyong", name: "정원용", fileName: "jungwonyong.html" },
   { id: "noahuniversecompany", name: "노아유니버스컴퍼니", fileName: "noahuniversecompany.html" },
   { id: "gyesog", name: "계속", fileName: "gyesog.html" },
-  { id: "boseong-bluetour", name: "보성블루투어 주식회사", fileName: "boseong-bluetour.html" },
+  { id: "import Sidebar from "@/app/components/Sidebar"", name: "보성블루투어 주식회사", fileName: "bstour.html" },
   { id: "enableu", name: "이네이블유", fileName: "enableu.html" },
   { id: "simji", name: "심지", fileName: "simji.html" },
 ];
