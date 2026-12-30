@@ -39,14 +39,26 @@ body {
   color: #b3480d;
 }
 
-/* 조밀한 모눈종이 격자 & #F37022 톤 워터마크 배경 */
+/* 모눈종이 격자 배경 + ADplanters 로고 이미지 바둑판 워터마크 */
 .bg-place-partner {
+  position: relative;
+  isolation: isolate;
   background-color: #fffcfb !important;
   background-image:
-    /* 1. 모눈종이 격자선 (20px 간격) */
     linear-gradient(to right, rgba(243, 112, 34, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(243, 112, 34, 0.04) 1px, transparent 1px),
-    /* 2. 대각선 PLACE PARTNER 워터마크 (#F37022 톤) */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='110' viewBox='0 0 160 110'%3E%3Ctext x='15' y='60' fill='%23F37022' fill-opacity='0.05' font-size='13' font-weight='900' font-family='sans-serif' transform='rotate(-20 80 55)'%3EPLACE PARTNER%3C/text%3E%3C/svg%3E") !important;
-  background-size: 20px 20px, 20px 20px, 160px 110px !important;
+    linear-gradient(to bottom, rgba(243, 112, 34, 0.04) 1px, transparent 1px) !important;
+  background-size: 20px 20px, 20px 20px !important;
+}
+
+.bg-place-partner::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("https://rawcdn.githack.com/ADplanters/public/636af685a6d14d8a101a67aa27c51081bc6bf693/image_to_pdf/%EC%95%A0%EB%93%9C%ED%94%8C%EB%9E%9C%ED%84%B0%EC%8A%A4-%EB%A1%9C%EA%B3%A0_PNG.png?raw=true");
+  background-repeat: repeat;
+  background-size: 160px auto;
+  background-position: center;
+  opacity: 0.05;
 }
