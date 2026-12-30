@@ -97,7 +97,7 @@ export default function LoginPage() {
           <img
             src={ADPLANTERS_LOGO_URL}
             alt="ADplanters Logo"
-            className="mb-4 h-16 w-auto object-contain drop-shadow-sm"
+            className="mb-4 w-64 sm:w-72 h-auto object-contain drop-shadow-sm"
           />
           <span className="inline-flex items-center rounded-full bg-[#F37022]/10 px-3.5 py-1 text-xs font-extrabold tracking-wide text-[#F37022]">
             계약 및 영업 관리 시스템
