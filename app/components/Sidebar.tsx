@@ -159,10 +159,10 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
           onClick={() => router.push("/dashboard")}
           className="flex flex-col gap-0.5 cursor-pointer hover:opacity-80 transition-opacity"
         >
-          {/* 상단 PLACE PARTNER 로고 (서브·작게) */}
+          {/* 상단 PLACE PARTNER 로고 (서브·작게·빨간색) */}
           <div className="flex items-center gap-1">
-            <span className="text-xs font-black text-[#F37022] relative top-[1px] leading-[0]">*</span>
-            <span className="text-[10px] font-black text-[#F37022] tracking-tight">PLACE PARTNER</span>
+            <span className="text-xs font-black text-red-600 relative top-[1px] leading-[0]">*</span>
+            <span className="text-[10px] font-black text-red-600 tracking-tight">PLACE PARTNER</span>
           </div>
           {/* 하단 ADplanters 로고 (메인·크게) */}
           <img
@@ -194,7 +194,7 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
         } ${isDarkMode ? "bg-gray-800 border-gray-700 text-white" : "bg-white border-gray-100 text-gray-900"}`}
       >
         <div>
-          {/* 로고 영역 (PLACE PARTNER 상단·작게 + ADplanters 하단·크게) */}
+          {/* 로고 영역 (PLACE PARTNER 상단·작게·빨간색 + ADplanters 하단·크게) */}
           <div
             onClick={() => {
               setIsOpen(false);
@@ -203,10 +203,10 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
             className="flex flex-col gap-1 mb-8 cursor-pointer hover:opacity-80 transition-opacity"
             title="대시보드 홈으로 이동"
           >
-            {/* 1. 상단 PLACE PARTNER (서브·작게) */}
+            {/* 1. 상단 PLACE PARTNER (서브·작게·빨간색) */}
             <div className="flex items-center gap-1">
-              <span className="text-sm font-black text-[#F37022] relative top-[1px] leading-[0]">*</span>
-              <span className="text-xs font-black text-[#F37022] tracking-wider">PLACE PARTNER</span>
+              <span className="text-sm font-black text-red-600 relative top-[1px] leading-[0]">*</span>
+              <span className="text-xs font-black text-red-600 tracking-wider">PLACE PARTNER</span>
             </div>
 
             {/* 2. 하단 ADplanters 로고 (메인·크게) */}
