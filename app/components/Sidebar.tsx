@@ -168,7 +168,7 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
           <img
             src={adplantersLogoUrl}
             alt="ADplanters Logo"
-            className="h-7 w-auto object-contain self-start"
+            className="w-32 h-auto object-contain self-start"
           />
         </div>
         <button
@@ -194,13 +194,13 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
         } ${isDarkMode ? "bg-gray-800 border-gray-700 text-white" : "bg-white border-gray-100 text-gray-900"}`}
       >
         <div>
-          {/* 로고 영역 (PLACE PARTNER 상단·작게 + ADplanters 하단·크게 교체) */}
+          {/* 로고 영역 (PLACE PARTNER 상단·작게 + ADplanters 하단·크게) */}
           <div
             onClick={() => {
               setIsOpen(false);
               router.push("/dashboard");
             }}
-            className="flex flex-col gap-1.5 mb-8 cursor-pointer hover:opacity-80 transition-opacity"
+            className="flex flex-col gap-1 mb-8 cursor-pointer hover:opacity-80 transition-opacity"
             title="대시보드 홈으로 이동"
           >
             {/* 1. 상단 PLACE PARTNER (서브·작게) */}
@@ -213,7 +213,7 @@ export default function Sidebar({ currentMenu }: SidebarProps) {
             <img
               src={adplantersLogoUrl}
               alt="ADplanters Logo"
-              className="h-10 w-auto object-contain self-start"
+              className="w-48 h-auto object-contain self-start"
             />
           </div>
 
